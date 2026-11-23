@@ -38,6 +38,7 @@ crews_db
 
 Al ejecutar desde esta carpeta, Spring carga `DB_PASSWORD` desde el archivo
 compartido `../.env` del workspace. Ese archivo local no se versiona.
+`DB_PASSWORD` es obligatoria; no existe una contraseña fallback.
 
 ## API
 
@@ -104,6 +105,8 @@ Una `Crew` puede tener muchas asignaciones y cada `CrewAssignment` pertenece a
 una única cuadrilla. La relación JPA se gestiona con `Crew.assignments`
 (`@OneToMany`) y `CrewAssignment.crew` (`@ManyToOne`); `crew_id` es la clave
 foránea persistida. La API mantiene `crewId` en las solicitudes y respuestas.
+`requestId` es una referencia externa: Crews no consulta Requests ni modifica
+el estado del trámite o la disponibilidad de la cuadrilla al crearla.
 
 Estados:
 
@@ -183,6 +186,10 @@ barriodigital-contracts/openapi/crews.openapi.yaml
 ```bash
 ./mvnw spring-boot:run
 ```
+
+Para levantar la plataforma local, usar
+[`compose-up.ps1`](../barriodigital-infra/scripts/compose-up.ps1) desde la raíz
+del workspace. El puerto de Crews se mantiene interno en Compose.
 
 ## Docker
 
